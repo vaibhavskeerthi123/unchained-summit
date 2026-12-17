@@ -14,7 +14,7 @@ export const EVENTS = [
     stats: '1,500+ attendees, 300+ investors, 50+ speakers',
     price: 'US$149', until: 'until 28 February 2027',
     url: SITE + '/dubai/', tickets: SITE + '/dubai/buy-tickets', image: 'stills/dubai.webp',
-    alt: 'Towers along the Dubai shoreline at sunset, seen from the air',
+    alt: 'The hotel and its curved pools on The Palm, seen from the air',
   },
   {
     id: 'danang', city: 'Da Nang', dates: '27–28 May 2027', venue: 'Da Nang, Vietnam',
@@ -118,4 +118,5 @@ export const CONTACT = {
 }
 
 // Film captions live in src/sections/Film.jsx.
-export const FILM = { frames: 420, phoneFrames: 210 }
+// `steps` lists [source frames, pictures per source frame]. The film rests on an original frame whenever scrolling stops.
+export const FILM = { frames: 442, phoneFrames: 221, steps: [[31, 4], [8, 3], [9, 4], [9, 3], [31, 4], [10, 4], [22, 3]] }

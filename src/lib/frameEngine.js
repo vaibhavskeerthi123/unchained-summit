@@ -6,14 +6,14 @@
  * - Only frames near the playhead are kept decoded, which keeps memory flat.
  * - The playhead eases towards the scroll position and always shows one whole frame, so the picture stays crisp.
  */
-export function createFrameEngine(canvas, { dir, count, ease = 0.16, onFrame, onReady, onProgress }) {
+export function createFrameEngine(canvas, { dir, count, keys = [], ease = 0.16, onFrame, onReady, onProgress }) {
   const ctx = canvas.getContext('2d', { alpha: false })
   const blobs = new Array(count)
   const bitmaps = new Map()
   const decoding = new Set()
   const WINDOW = 22
   let target = 0, head = 0, raf = 0, running = false, dead = false, dirty = true, lastKey = ''
-  let w = 0, h = 0
+  let w = 0, h = 0, seenTarget = -1, movedAt = 0
 
   const url = (i) => `${dir}/${String(i).padStart(3, '0')}.webp`
 
@@ -70,7 +70,14 @@ export function createFrameEngine(canvas, { dir, count, ease = 0.16, onFrame, on
 
   function tick() {
     if (!running) return
-    const goal = target * (count - 1), d = goal - head
+    let goal = target * (count - 1)
+    if (target !== seenTarget) { seenTarget = target; movedAt = performance.now() }
+    // once scrolling stops, drift to the closest original frame: the sharpest picture nearby
+    else if (keys.length && performance.now() - movedAt > 140) {
+      const rest = keys.reduce((m, k) => (Math.abs(k - goal) < Math.abs(m - goal) ? k : m), keys[0])
+      if (Math.abs(rest - goal) <= 2.5) goal = rest
+    }
+    const d = goal - head
     if (Math.abs(d) > 0.01) head += d * ease
     else head = goal
     const a = Math.round(head)

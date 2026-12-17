@@ -11,6 +11,6 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/film/*"
+  for = "/film-2/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
